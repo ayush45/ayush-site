@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sales Forecast Lab · Ayush Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">A</span>
+      <span>ayush.singh</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#tools">all tools</a>
+      <a class="nav-cta" href="../index.html#contact">get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container tool-page">
+  <a class="back-link" href="../index.html#tools">← back to tools</a>
+
+  <div class="tool-header">
+    <h1>Sales Forecast Lab</h1>
+    <p>Holt-Winters triple exponential smoothing on a simulated weekly retail sales series.
+      Drag the level (α), trend (β), and seasonal (γ) knobs to see the model re-fit and forecast the next 12 weeks live.
+      This is a stripped-down cousin of the cluster-specific forecasters I ship for retail clients.</p>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <div class="control-group">
+        <label>Level smoothing α <span class="value" id="alpha-v">0.45</span></label>
+        <input type="range" id="alpha" min="0.01" max="0.99" step="0.01" value="0.45" />
+      </div>
+      <div class="control-group">
+        <label>Trend smoothing β <span class="value" id="beta-v">0.10</span></label>
+        <input type="range" id="beta" min="0.01" max="0.99" step="0.01" value="0.10" />
+      </div>
+      <div class="control-group">
+        <label>Seasonal smoothing γ <span class="value" id="gamma-v">0.30</span></label>
+        <input type="range" id="gamma" min="0.01" max="0.99" step="0.01" value="0.30" />
+      </div>
+      <div class="control-group">
+        <label>Seasonal period (weeks) <span class="value" id="period-v">12</span></label>
+        <input type="range" id="period" min="4" max="26" step="1" value="12" />
+      </div>
+      <div class="control-group">
+        <label>Forecast horizon <span class="value" id="horizon-v">12</span></label>
+        <input type="range" id="horizon" min="4" max="26" step="1" value="12" />
+      </div>
+      <div class="control-group">
+        <label>Noise level <span class="value" id="noise-v">0.08</span></label>
+        <input type="range" id="noise" min="0" max="0.25" step="0.01" value="0.08" />
+      </div>
+      <button class="btn btn-ghost" id="regen" style="width:100%;justify-content:center">↻ regenerate history</button>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">MAPE</div>
+          <div class="metric-value" id="mape">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">RMSE</div>
+          <div class="metric-value" id="rmse">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="legend">
+        <span><span class="legend-swatch" style="background:#8a93a6"></span>Actual sales</span>
+        <span><span class="legend-swatch" style="background:#5eead4"></span>Fitted</span>
+        <span><span class="legend-swatch" style="background:#a78bfa"></span>Forecast</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-notes">
+    <strong>Under the hood:</strong> additive Holt-Winters. Level <code>ℓ</code>, trend <code>b</code>, and season <code>s</code>
+    each update from the previous step with their smoothing parameter. Forecast for horizon <code>h</code> is
+    <code>ℓ + h·b + s[t−m+h mod m]</code>. MAPE and RMSE are computed on the in-sample fit.
+    Try α≈0.5, β≈0.1, γ≈0.3 as a sensible starting point — then push γ up to see it over-fit the seasonality.
+  </div>
+</div>
+
+<footer>
+  <div class="container">Built by Ayush · <a href="../index.html" style="color:var(--accent);text-decoration:none">home ↗</a></div>
+</footer>
+
+<script src="forecast.js"></script>
+</body>
+</html>

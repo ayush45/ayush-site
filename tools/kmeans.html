@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>K-Means Store Clustering · Ayush Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">A</span>
+      <span>ayush.singh</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#tools">all tools</a>
+      <a class="nav-cta" href="../index.html#contact">get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container tool-page">
+  <a class="back-link" href="../index.html#tools">← back to tools</a>
+
+  <div class="tool-header">
+    <h1>K-Means Store Clustering</h1>
+    <p>Click the canvas to drop "stores" (x = foot traffic, y = avg basket size). Pick
+      <code style="background:rgba(94,234,212,0.08);padding:2px 6px;border-radius:4px;font-family:var(--mono);color:var(--accent)">k</code>
+      and step through Lloyd's algorithm to watch the centroids converge — the same
+      unsupervised segmentation I ran on 250+ retail stores before building cluster-specific
+      forecasters.</p>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <div class="control-group">
+        <label>k (clusters) <span class="value" id="k-v">3</span></label>
+        <input type="range" id="k" min="2" max="6" step="1" value="3" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+        <button class="btn btn-primary" id="step" style="justify-content:center">▶ step</button>
+        <button class="btn btn-primary" id="run" style="justify-content:center">⚡ run</button>
+        <button class="btn btn-ghost" id="reset" style="justify-content:center">↺ reset centroids</button>
+        <button class="btn btn-ghost" id="clear" style="justify-content:center">🗑 clear all</button>
+        <button class="btn btn-ghost" id="sample" style="justify-content:center;grid-column:span 2">✨ load sample data</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Points</div>
+          <div class="metric-value" id="n">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Iteration</div>
+          <div class="metric-value" id="iter">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Inertia</div>
+          <div class="metric-value" id="inertia">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Status</div>
+          <div class="metric-value" id="status" style="font-size:14px">waiting</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <canvas id="kmeans-canvas" width="700" height="520"></canvas>
+      <p style="color:var(--muted);font-size:13px;margin-top:12px;margin-bottom:0">
+        Tip: click the canvas to add stores. Centroids (diamonds) are initialised with k-means++.
+      </p>
+    </div>
+  </div>
+
+  <div class="tool-notes">
+    <strong>Under the hood:</strong> k-means++ seeding, then Lloyd's algorithm —
+    (1) assign each point to nearest centroid, (2) recompute centroid = mean of assigned points,
+    repeat until assignments stop changing. Inertia = Σ ‖xᵢ − μ<sub>c(i)</sub>‖². Run it a few times:
+    k-means is sensitive to initialization, which is why k-means++ exists.
+  </div>
+</div>
+
+<footer>
+  <div class="container">Built by Ayush · <a href="../index.html" style="color:var(--accent);text-decoration:none">home ↗</a></div>
+</footer>
+
+<script src="kmeans.js"></script>
+</body>
+</html>

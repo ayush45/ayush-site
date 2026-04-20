@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A/B Test Calculator · Ayush Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">A</span>
+      <span>ayush.singh</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#tools">all tools</a>
+      <a class="nav-cta" href="../index.html#contact">get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container tool-page">
+  <a class="back-link" href="../index.html#tools">← back to tools</a>
+
+  <div class="tool-header">
+    <h1>A/B Test Calculator</h1>
+    <p>Two-proportion z-test with pooled standard error. Drop in conversions &amp; visitors for
+      two variants, pick a confidence level, and get p-value, lift, and a CI on the difference.
+      Same math I used to compare markdown pricing approaches at a NA retailer.</p>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <h3 style="margin-top:0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent)">Variant A (control)</h3>
+      <div class="control-group">
+        <label>Visitors</label>
+        <input type="number" id="nA" value="12500" min="1" />
+      </div>
+      <div class="control-group">
+        <label>Conversions</label>
+        <input type="number" id="cA" value="625" min="0" />
+      </div>
+
+      <h3 style="font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent-2);margin-top:28px">Variant B (treatment)</h3>
+      <div class="control-group">
+        <label>Visitors</label>
+        <input type="number" id="nB" value="12480" min="1" />
+      </div>
+      <div class="control-group">
+        <label>Conversions</label>
+        <input type="number" id="cB" value="712" min="0" />
+      </div>
+
+      <div class="control-group">
+        <label>Confidence level <span class="value" id="conf-v">95%</span></label>
+        <input type="range" id="conf" min="80" max="99" step="1" value="95" />
+      </div>
+      <div class="control-group">
+        <label>Hypothesis</label>
+        <select id="tails">
+          <option value="2">Two-sided (B ≠ A)</option>
+          <option value="1">One-sided (B &gt; A)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Rate A</div>
+          <div class="metric-value" id="rateA">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Rate B</div>
+          <div class="metric-value" id="rateB">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Relative lift</div>
+          <div class="metric-value" id="lift">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">z-statistic</div>
+          <div class="metric-value" id="z">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">p-value</div>
+          <div class="metric-value" id="p">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">CI on diff</div>
+          <div class="metric-value" id="ci" style="font-size:15px">—</div>
+        </div>
+      </div>
+
+      <div class="result-banner" id="verdict">Enter numbers to see the verdict.</div>
+
+      <div class="chart-wrap" style="height:300px;margin-top:24px"><canvas id="dist"></canvas></div>
+      <div class="legend">
+        <span><span class="legend-swatch" style="background:#5eead4"></span>Null distribution</span>
+        <span><span class="legend-swatch" style="background:#f87171"></span>Rejection region</span>
+        <span><span class="legend-swatch" style="background:#a78bfa"></span>Observed z</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-notes">
+    <strong>Under the hood:</strong> pooled-variance two-proportion z-test. Pooled rate
+    <code>p̂ = (cA + cB) / (nA + nB)</code>, SE <code>= √(p̂(1−p̂)(1/nA + 1/nB))</code>,
+    z <code>= (pB − pA) / SE</code>. p-value from the standard normal CDF.
+    Confidence interval uses the unpooled SE. Don't peek at the p-value mid-experiment — you'll inflate Type I error.
+  </div>
+</div>
+
+<footer>
+  <div class="container">Built by Ayush · <a href="../index.html" style="color:var(--accent);text-decoration:none">home ↗</a></div>
+</footer>
+
+<script src="ab-test.js"></script>
+</body>
+</html>

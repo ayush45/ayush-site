@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Return Risk Predictor · Ayush Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">A</span>
+      <span>ayush.singh</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#tools">all tools</a>
+      <a class="nav-cta" href="../index.html#contact">get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container tool-page">
+  <a class="back-link" href="../index.html#tools">← back to tools</a>
+
+  <div class="tool-header">
+    <h1>Return Risk Predictor</h1>
+    <p>A tiny, pre-fit logistic-regression scorer for "will this order be returned?" — built
+      from a simulated labelled dataset of 2,000 orders. Score a single order, tune the decision
+      threshold, and see the ROC curve live. The real model at work used XGBoost and hit
+      ROC-AUC 0.92; this is its simpler cousin.</p>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <h3 style="margin-top:0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent)">Score an order</h3>
+
+      <div class="control-group">
+        <label>Order value ($) <span class="value" id="price-v">$85</span></label>
+        <input type="range" id="price" min="10" max="500" step="5" value="85" />
+      </div>
+      <div class="control-group">
+        <label>Discount applied (%) <span class="value" id="disc-v">20%</span></label>
+        <input type="range" id="disc" min="0" max="70" step="1" value="20" />
+      </div>
+      <div class="control-group">
+        <label>Customer prior return rate <span class="value" id="prior-v">0.15</span></label>
+        <input type="range" id="prior" min="0" max="0.7" step="0.01" value="0.15" />
+      </div>
+      <div class="control-group">
+        <label>Category</label>
+        <select id="cat">
+          <option value="0">Electronics</option>
+          <option value="1" selected>Apparel</option>
+          <option value="2">Home goods</option>
+          <option value="3">Beauty</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Days since signup <span class="value" id="tenure-v">180</span></label>
+        <input type="range" id="tenure" min="1" max="1500" step="5" value="180" />
+      </div>
+
+      <div class="control-group">
+        <label>Decision threshold <span class="value" id="thr-v">0.50</span></label>
+        <input type="range" id="thr" min="0.05" max="0.95" step="0.01" value="0.50" />
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Return probability</div>
+          <div class="metric-value" id="prob">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Decision</div>
+          <div class="metric-value" id="decision" style="font-size:16px">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent)">Model performance</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">ROC-AUC</div>
+          <div class="metric-value" id="auc">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Precision</div>
+          <div class="metric-value" id="prec">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Recall</div>
+          <div class="metric-value" id="rec">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">F1</div>
+          <div class="metric-value" id="f1">—</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" style="height:340px;margin-top:20px"><canvas id="roc"></canvas></div>
+      <div class="legend">
+        <span><span class="legend-swatch" style="background:#5eead4"></span>ROC curve (AUC shown above)</span>
+        <span><span class="legend-swatch" style="background:#5b6478"></span>Random classifier</span>
+        <span><span class="legend-swatch" style="background:#a78bfa"></span>Current threshold</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-notes">
+    <strong>Under the hood:</strong> logistic regression <code>σ(w·x + b)</code> with weights
+    hand-picked to mimic the signs you'd expect (higher discounts and higher customer prior
+    return rates ↑ risk; longer tenure and higher order value ↓ risk, slightly). I evaluate it on
+    a held-out simulated test set of 2,000 labelled orders. The ROC curve and metrics re-compute
+    against your chosen threshold. In a real system the weights come from <code>sklearn.linear_model.LogisticRegression</code>,
+    and you'd sanity-check with calibration plots before shipping.
+  </div>
+</div>
+
+<footer>
+  <div class="container">Built by Ayush · <a href="../index.html" style="color:var(--accent);text-decoration:none">home ↗</a></div>
+</footer>
+
+<script src="returns.js"></script>
+</body>
+</html>
